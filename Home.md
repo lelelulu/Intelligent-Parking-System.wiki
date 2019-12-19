@@ -54,11 +54,7 @@ Welcome to the Intelligent-Parking-System wiki!
 本次软件项目开发平台选择的是Qt，Qt是诺基亚开发的一个跨平台的C++图形用户界面应用程序框架。Qt是完全面向对象的，很容易扩展，并且允许真正地组件编程。自从1996年早些时候，Qt进入商业领域，它已经成为全世界范围内数千种成功的应用程序的基础。Qt也是流行的Linux桌面环境KDE 的基础。 基本上，Qt 同 X Window 上的 Motif，Openwin，GTK 等图形界 面库和 Windows 平台上的 MFC，OWL，VCL，ATL 是同类型的东西，但Qt具有优良的跨平台特性、面向对象 、丰富的API、大量的开发文档等优点。
 
 ## 2.5.项目的代码功能模块分析
-### 2.5.1.定义类（mywdget.h）：
 
-### 2.5.2.构造函数（mywdget.cpp）：
- 
-### 2.5.3.普通函数(mywdget.cpp）：
 
 ## 2.6.项目的重要代码分析
 
