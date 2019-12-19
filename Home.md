@@ -1,6 +1,5 @@
 Welcome to the Intelligent-Parking-System wiki!
 
-
 # 1.引言
 ## 1.1.项目介绍
 开发一个简单的基于QT的智能停车场模拟系统.
@@ -177,8 +176,11 @@ Welcome to the Intelligent-Parking-System wiki!
         count=0;//小车出闸机，将运行时间置为0
         lruntime1->display(count);
       }
+## 2.7 [算法流程图](https://sm.ms/image/pr2qGklDtEJayWR)
 
 # 3.成果展示
+ [Demo](https://sm.ms/image/J4KiYIqjLTlXzn7)
+
 
 # 4.项目开发总结
  这一次完成了基于qt的智能停车场的小项目，这也将成为我大学生活中的一个很重要的经验，因为之前完全没有接触过qt，而它相比于c++还是不太一样的，所以真正实现起来还是有一些难度。
