@@ -54,9 +54,130 @@ Welcome to the Intelligent-Parking-System wiki!
 本次软件项目开发平台选择的是Qt，Qt是诺基亚开发的一个跨平台的C++图形用户界面应用程序框架。Qt是完全面向对象的，很容易扩展，并且允许真正地组件编程。自从1996年早些时候，Qt进入商业领域，它已经成为全世界范围内数千种成功的应用程序的基础。Qt也是流行的Linux桌面环境KDE 的基础。 基本上，Qt 同 X Window 上的 Motif，Openwin，GTK 等图形界 面库和 Windows 平台上的 MFC，OWL，VCL，ATL 是同类型的东西，但Qt具有优良的跨平台特性、面向对象 、丰富的API、大量的开发文档等优点。
 ## 2.5.项目的代码功能模块分析
 ### [2.5.1定义类part1](https://i.loli.net/2019/12/19/pFvmEO18qGLsABP.jpg)
-### [2.5.1定义类part2](https://sm.ms/image/l8jY1HfgZncwDER)
-### [2.5.2构造函数&2.5.3普通函数](https://sm.ms/image/egLfaJsGHq2DPpM)
-## [2.6.项目的重要代码分析]()
+### [2.5.1定义类part2](https://i.loli.net/2019/12/19/l8jY1HfgZncwDER.jpg)
+### [2.5.2构造函数&2.5.3普通函数](https://i.loli.net/2019/12/19/egLfaJsGHq2DPpM)
+## 2.6.项目的重要代码分析
+ 
+     void MyWidget::carmovetoa1()//小车的移动
+     {
+     int i=0;
+     flag_in=true;//闸机抬起
+     this->repaint();//重画函数，将抬起图画载入，刷新画面
+     displayup();//入口显示屏显示小车相关信息
+     timer1->start();//开始计时小车的运行时间
+     delay(1000);//小车等抬杆的延时时间
+     for( i=car1->x();i>430;i--)//小车车身过闸机
+       {
+           car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+           delay(3);//防止小车速度过快 
+        }
+     delay(300);
+     flag_in=false;//关闭闸机
+     this->repaint();//重画函数，将闸机关闭图画载入，刷新画面
+     for(i=car1->x();i>155;i--)//车继续移动
+       { car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+         delay(3);
+       }
+    car1->setGeometry(car1->x(),car1->y(),car1->height(),car1->width());
+    for(i=car1->y();i<160;i++)//向下移动
+       {
+        car1->setGeometry(car1->x(),i,car1->width(),car1->height());
+        delay(3); 
+       }
+    car1->setGeometry(car1->x(),car1->y(),car1->height(),car1->width());
+    for(i=car1->x();i<300;i++)//向右移动
+       { car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+         delay(6); 
+       }
+    }
+    Car c1(1,100);
+    void MyWidget::displaytime()
+       {  count++;//定时器计满一次则加一
+          lruntime1->display(count);//显示在对应小车的运行时间记录屏上
+        }
+    void MyWidget::outa1()
+    { //outa1
+      int i=0;
+      for(i=car1->x();i>155;i--)//小车出停车位,向出口闸机走去
+        { 
+          car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+          delay(6);
+        }
+      car1->setGeometry(car1->x(),car1->y(),car1->height(),car1->width());
+      for(i=car1->y();i<540;i++)
+        {
+          car1->setGeometry(car1->x(),i,car1->width(),car1->height());
+          delay(3); 
+        }
+     car1->setGeometry(car1->x(),car1->y(),car1->height(),car1->width());
+     for(i=car1->x();i<430;i++)//车头到闸机
+        {
+          car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+          delay(3);
+        }
+     timer1->stop();//计时器停止计时
+     delay(300);
+     flag_out=true;//闸机杆抬起
+     this->repaint();
+     displaydown();//显示小车信息
+     back();//小车从出口闸机开始向外走，最终回到入口
+     }
+
+    //下为函数的定义
+    void MyWidget::back() //a1出停车场
+    {   int i=0;
+        delay(1000);
+
+    for(i=car1->x();i<510;i++)
+     { 
+      car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+      delay(3); 
+     }
+     delay(300);
+     flag_out=false;
+     this->repaint();
+     for(i=car1->x();i<800;i++)
+      {
+       car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+       delay(1);
+       }
+    car1->setGeometry(car1->x(),car1->y(),car1->height(),car1->width());
+    for(i=car1->y();i>30;i--)
+      { 
+        car1->setGeometry(car1->x(),i,car1->width(),car1->height());
+        delay(1);
+      }
+    car1->setGeometry(car1->x(),car1->y(),car1->height(),car1->width());
+    for(i=car1->x();i>510;i--)
+      {
+         car1->setGeometry(i,car1->y(),car1->width(),car1->height());
+         delay(1);
+      }
+    }
+
+    void MyWidget::displayup()//入口显示屏
+    {  //Car c1(1,100);
+        QTime time1 = QTime::currentTime();//获取系统现在的时间
+        QString strTime1 = time1.toString("hh:mm:ss");
+       //设置系统时间显示格式
+        lintime->display(strTime1);//在lcd上显示进入时间
+        lremainedmoney->display(c1.Get_Symoney());//c1车的剩余钱数
+        lcarid1->display(c1.Get_CarId());//小车的id号
+    }
+
+    void MyWidget::displaydown()//出口显示屏
+     {   
+        QTime time1 = QTime::currentTime();//获取系统现在的时间
+        QString strTime1 = time1.toString("hh:mm:ss");//设置系统时间显示格式
+        louttime->display(strTime1);//在lcdNumber上显示进入时间
+        lremovedmoney->display(count*0.5);//校车扣除钱数
+        c1.removemoney(count);//将小车剩余钱数根据停车时间减少
+        lremainedmoney2->display(c1.Get_Symoney());//c1车的剩余钱数
+        lcarid2->display(c1.Get_CarId());//id号
+        count=0;//小车出闸机，将运行时间置为0
+        lruntime1->display(count);
+      }
+
 # [3.成果展示]()
 
 
