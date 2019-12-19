@@ -52,12 +52,11 @@ Welcome to the Intelligent-Parking-System wiki!
 
 ## 2.4.项目的开发平台介绍 
 本次软件项目开发平台选择的是Qt，Qt是诺基亚开发的一个跨平台的C++图形用户界面应用程序框架。Qt是完全面向对象的，很容易扩展，并且允许真正地组件编程。自从1996年早些时候，Qt进入商业领域，它已经成为全世界范围内数千种成功的应用程序的基础。Qt也是流行的Linux桌面环境KDE 的基础。 基本上，Qt 同 X Window 上的 Motif，Openwin，GTK 等图形界 面库和 Windows 平台上的 MFC，OWL，VCL，ATL 是同类型的东西，但Qt具有优良的跨平台特性、面向对象 、丰富的API、大量的开发文档等优点。
-
 ## 2.5.项目的代码功能模块分析
-
-
-## 2.6.项目的重要代码分析
-
-# 3.成果展示
+### [2.5.1定义类part1](https://i.loli.net/2019/12/19/pFvmEO18qGLsABP.jpg)
+### [2.5.1定义类part2](https://sm.ms/image/l8jY1HfgZncwDER)
+### [2.5.2构造函数&2.5.3普通函数](https://sm.ms/image/egLfaJsGHq2DPpM)
+## [2.6.项目的重要代码分析]()
+# [3.成果展示]()
 
 
