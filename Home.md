@@ -176,7 +176,7 @@ Welcome to the Intelligent-Parking-System wiki!
         count=0;//小车出闸机，将运行时间置为0
         lruntime1->display(count);
       }
-## 2.7 [算法流程图](https://sm.ms/image/pr2qGklDtEJayWR)
+## 2.7 [算法流程图](https://i.loli.net/2019/12/19/pr2qGklDtEJayWR.png)
 
 # 3.成果展示
  [Demo](https://sm.ms/image/J4KiYIqjLTlXzn7)
