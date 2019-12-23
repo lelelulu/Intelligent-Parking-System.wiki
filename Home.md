@@ -1,5 +1,6 @@
 Welcome to the Intelligent-Parking-System wiki!
-
+## 项目时间
+2017年9月 -- 2017年11月,本科大四阶段智能交通系统课程项目
 # 1.引言
 ## 1.1.项目介绍
 开发一个简单的基于QT的智能停车场模拟系统.
